@@ -9,6 +9,8 @@
           "catppuccin"
           "catppuccin-icons"
           "qml"
+          "vue"
+          "toml"
         ];
         userSettings = {
           vim_mode = true;
