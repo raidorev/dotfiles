@@ -10,6 +10,11 @@
 
     nixos = {
       imports = [ ./_hardware-configuration.nix ];
+
+      programs.appimage = {
+        enable = true;
+        binfmt = true;
+      };
     };
 
     homeManager = { config, ... }: {
