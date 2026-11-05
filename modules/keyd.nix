@@ -1,0 +1,11 @@
+{
+  den.aspects.keyd = {
+    nixos.services.keyd = {
+      enable = true;
+      keyboards.default = {
+        ids = [ "*" ];
+        settings.main.rightalt = "micmute";
+      };
+    };
+  };
+}

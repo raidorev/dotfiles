@@ -4,6 +4,7 @@
     includes = [
       <hosts/base>
       <bluetooth>
+      <keyd>
       <pipewire>
       <power>
       <wayland>
