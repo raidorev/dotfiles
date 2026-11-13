@@ -38,6 +38,7 @@
         <jetbrains>
         <libvirt>
         <samba>
+        <solaar>
 
         <thunar>
         <zathura>
