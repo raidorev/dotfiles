@@ -11,6 +11,7 @@
           "qml"
           "vue"
           "toml"
+          "csharp"
         ];
         userSettings = {
           vim_mode = true;
