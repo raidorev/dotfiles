@@ -12,6 +12,7 @@
             email = "fox@raidorev.tech";
           };
           init.defaultBranch = "main";
+          push.autoSetupRemote = true;
         };
       };
     };
