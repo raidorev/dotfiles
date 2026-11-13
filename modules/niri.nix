@@ -18,6 +18,9 @@ in
     nixos = { pkgs, ... }: {
       imports = [ inputs.niri.nixosModules.niri ];
 
+      # noctalia covers it
+      systemd.user.services.niri-flake-polkit.enable = false;
+
       nix.settings = {
         extra-substituters = [
           "https://niri.cachix.org"

@@ -83,7 +83,9 @@
         programs.noctalia = {
           enable = true;
           systemd.enable = true;
-          settings = lib.optionalAttrs useConfig (fromTOML (builtins.readFile configFile));
+          settings = lib.recursiveUpdate (lib.optionalAttrs useConfig (
+            fromTOML (builtins.readFile configFile)
+          )) { shell.polkit_agent = true; };
         };
       };
     };
