@@ -39,6 +39,7 @@
         <libvirt>
         <samba>
         <solaar>
+        <bitwarden>
 
         <thunar>
         <zathura>
