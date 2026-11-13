@@ -74,6 +74,11 @@ in
               match.app_id = "^dev.noctalia.Noctalia$";
               default_floating = true;
             }
+            {
+              match.app_id = "^helium$";
+              match.title = "^Untitled - Helium$";
+              default_floating = true;
+            }
           ];
 
           layer_rule = [
@@ -99,6 +104,7 @@ in
             "Mod+D" = once (noctalia "panel-toggle launcher");
             "Super+Alt+L" = once (noctalia "session lock");
             "Mod+P" = once (noctalia "panel-toggle session");
+            "Mod+V" = once (noctalia "panel-toggle clipboard");
 
             "XF86AudioRaiseVolume" = lockedSpawn "volume-up";
             "XF86AudioLowerVolume" = lockedSpawn "volume-down";
@@ -111,6 +117,11 @@ in
             "XF86MonBrightnessDown" = lockedSpawn "brightness-down";
 
             "Mod+Q" = once "window-close";
+
+            "Mod+Space" = once "scratchpad-toggle";
+            "Mod+Shift+Space" = once "window-move-to-scratchpad";
+            "Mod+Ctrl+Space" = once "window-restore-from-scratchpad";
+            "Mod+Alt+Space" = once "scratchpad-focus-next";
 
             "Mod+H" = "window-focus-left";
             "Mod+J" = "window-focus-down";
@@ -170,6 +181,7 @@ in
             "Mod+Shift+R" = "window-cycle-secondary-extent";
             "Mod+F" = once "window-toggle-maximize";
             "Mod+Shift+F" = once "window-toggle-fullscreen";
+            "Mod+Ctrl+F" = once "window-toggle-floating";
             "Mod+C" = "column-center";
 
             "Mod+Minus" = "window-modify-primary-extent -0.1";
