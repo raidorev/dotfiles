@@ -12,6 +12,7 @@
           "vue"
           "toml"
           "csharp"
+          "kdl"
         ];
         userSettings = {
           vim_mode = true;
