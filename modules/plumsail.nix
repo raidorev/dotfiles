@@ -150,19 +150,23 @@ in
         };
       };
 
-    homeManager = { pkgs, ... }: {
-      home.packages = with pkgs; [
-        slack
-        mkcert
-        nssTools
-        (writeShellApplication {
+    homeManager =
+      {
+        config,
+        lib,
+        pkgs,
+        ...
+      }:
+      let
+        certDir = "${config.xdg.dataHome}/plumsail-certs";
+        localhostCert = pkgs.writeShellApplication {
           name = "plumsail-localhost-cert";
-          runtimeInputs = [
+          runtimeInputs = with pkgs; [
             mkcert
             nssTools
           ];
           text = ''
-            dir="''${XDG_DATA_HOME:-$HOME/.local/share}/plumsail-certs"
+            dir=${lib.escapeShellArg certDir}
             mkdir -p "$dir"
             mkcert -install
             mkcert -cert-file "$dir/localhost.pem" -key-file "$dir/localhost-key.pem" \
@@ -170,24 +174,38 @@ in
             echo "Certificate: $dir/localhost.pem"
             echo "Key:         $dir/localhost-key.pem"
           '';
-        })
-      ];
+        };
+      in
+      {
+        home.packages = with pkgs; [
+          slack
+          mkcert
+          nssTools
+          localhostCert
+        ];
 
-      programs.zoxide.enable = true;
+        # Generate on first activation (e.g. a new host); run plumsail-localhost-cert to regenerate.
+        home.activation.plumsailLocalhostCert = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          if [ ! -f ${lib.escapeShellArg certDir}/localhost.pem ]; then
+            run ${localhostCert}/bin/plumsail-localhost-cert
+          fi
+        '';
 
-      programs.ssh = {
-        enable = true;
-        settings = {
-          "vs-ssh.visualstudio.com" = {
-            IdentityFile = "~/.ssh/id_rsa_plumsail";
-            User = "plumsail";
-          };
-          "ssh.dev.azure.com" = {
-            IdentityFile = "~/.ssh/id_rsa_plumsail";
-            User = "git";
+        programs.zoxide.enable = true;
+
+        programs.ssh = {
+          enable = true;
+          settings = {
+            "vs-ssh.visualstudio.com" = {
+              IdentityFile = "~/.ssh/id_rsa_plumsail";
+              User = "plumsail";
+            };
+            "ssh.dev.azure.com" = {
+              IdentityFile = "~/.ssh/id_rsa_plumsail";
+              User = "git";
+            };
           };
         };
       };
-    };
   };
 }
