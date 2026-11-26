@@ -63,6 +63,7 @@
 
         home.packages = with pkgs; [
           telegram-desktop
+          zapzap
           kitty
           calibre
           unetbootin
