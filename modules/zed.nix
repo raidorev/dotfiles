@@ -10,6 +10,7 @@
           "catppuccin-icons"
           "qml"
           "vue"
+          "sass"
           "toml"
           "csharp"
           "kdl"
