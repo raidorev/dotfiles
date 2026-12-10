@@ -57,6 +57,7 @@
         <spotify>
 
         <plumsail>
+        <forms-designer>
       ];
 
       homeManager = { pkgs, ... }: {
