@@ -50,7 +50,7 @@ in
               options = "grp:caps_toggle";
               numlock_toggle = true;
             };
-            focus.follows_mouse = false;
+            focus.follows_mouse = "off";
           };
 
           appearance = {
