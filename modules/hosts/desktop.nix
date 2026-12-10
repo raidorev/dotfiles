@@ -40,6 +40,7 @@
         <libvirt>
         <samba>
         <solaar>
+        <qmk>
         <bitwarden>
 
         <thunar>
