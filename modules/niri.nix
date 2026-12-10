@@ -96,6 +96,10 @@ in
             };
             clip-to-geometry = true;
           }
+          {
+            matches = [ { app-id = "^Minecraft"; } ];
+            open-maximized = true;
+          }
         ];
         binds = {
           "Mod+Tab".action.toggle-overview = { };

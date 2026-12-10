@@ -79,6 +79,10 @@ in
               match.title = "^Untitled - Helium$";
               default_floating = true;
             }
+            {
+              match.app_id = "^Minecraft";
+              default_maximize = true;
+            }
           ];
 
           layer_rule = [
