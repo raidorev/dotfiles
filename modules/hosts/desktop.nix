@@ -31,6 +31,7 @@
         <niri>
         <umbriel>
         <noctalia>
+        <luciole>
         <helium>
         <llms>
         <vesktop>
