@@ -19,8 +19,8 @@ let
 
   workspaceBinds = lib.mergeAttrsList (
     map (n: {
-      "Mod+${toString n}" = "workspace-switch ${toString n}";
-      "Mod+Ctrl+${toString n}" = "column-move-to-workspace ${toString n}";
+      "Mod+${toString n}" = "workspace-switch --index ${toString n}";
+      "Mod+Ctrl+${toString n}" = "column-move-to-workspace --index ${toString n}";
     }) (lib.range 1 9)
   );
 in
